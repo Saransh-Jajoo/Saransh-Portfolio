@@ -26,9 +26,6 @@ export function Navigation() {
           >
             {brand.id}
           </Link>
-          <span className="hidden truncate border-l border-white/15 pl-3 font-mono text-[10px] tracking-[0.14em] text-ink/85 2xl:inline">
-            {brand.subtitle}
-          </span>
         </div>
 
         <nav className="hidden shrink-0 items-center gap-0.5 md:flex" aria-label="Primary">

@@ -2,7 +2,7 @@ import type { SceneId } from "@/graphics/engine/sceneRegistry";
 
 export const brand = {
   id: "SARANSH.EXE",
-  subtitle: "PERSONAL ENGINEERING PORTFOLIO / INDIA",
+  subtitle: "",
   name: "Saransh Jajoo",
   headline: "Engineering Intelligence Beyond Boundaries.",
   roleLine:

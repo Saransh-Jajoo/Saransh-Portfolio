@@ -22,7 +22,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://saranshjajoo.dev"),
   title: {
-    default: "SARANSH.EXE — Personal Engineering Portfolio",
+    default: "SARANSH.EXE",
     template: "%s · SARANSH.EXE",
   },
   description:
