@@ -97,7 +97,7 @@ export function AsciiScenePanel({
   const [view, setView] = useState<"artwork" | "source">("artwork");
 
   useAsciiPlayer(scene, canvasRef, wrapRef, {
-    playing: true,
+    playing: view === "artwork",
     fps: scene.meta.fps,
     seed: seed ?? preset.seed,
     paletteId: paletteId ?? preset.paletteId,
@@ -150,25 +150,29 @@ export function AsciiScenePanel({
         )}
       </div>
 
-      {view === "artwork" ? (
-        <div
-          ref={wrapRef}
-          className="relative overflow-hidden bg-[#060914]/90 p-2.5 sm:p-4"
-        >
-          <canvas
-            ref={canvasRef}
-            aria-label={`${scene.meta.name} procedural artwork`}
-            role="img"
-            className="mx-auto block max-w-full"
-          />
-        </div>
-      ) : (
+      <div
+        ref={wrapRef}
+        className={
+          view === "artwork"
+            ? "relative overflow-hidden bg-[#060914]/90 p-2.5 sm:p-4"
+            : "hidden"
+        }
+      >
+        <canvas
+          ref={canvasRef}
+          aria-label={`${scene.meta.name} procedural artwork`}
+          role="img"
+          className="mx-auto block max-w-full"
+        />
+      </div>
+
+      {view === "source" ? (
         <SourceViewer
           title={`${scene.meta.slug}.js`}
           code={scene.source}
           explain={scene.explain}
         />
-      )}
+      ) : null}
     </div>
   );
 }
