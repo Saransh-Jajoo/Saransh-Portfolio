@@ -23,12 +23,11 @@ export const meta = {
 export function create() {
   const g = new Grid(meta.cols, meta.rows);
   const items = [
-    "2025  SAMSUNG SOLVE FOR TOMORROW — TOP 100",
-    "2025  PUNEAGRI HACKATHON — FINALIST",
     "2025  SMART INDIA HACKATHON — GRAND FINALIST",
     "2026  ANVESHAN — NATIONAL FINALIST",
+    "2026  TECHUTSAV — 1ST PLACE",
     "2025  ADCET HACKATHON — WINNER",
-    "2025  IDEA 2.0 — TOP 100",
+    "2025  SAMSUNG SOLVE FOR TOMORROW — TOP 40",
   ];
 
   return (t: number) => {
@@ -70,12 +69,11 @@ export const explain =
   "ASCII trophy emblem paired with a cycling register of verified national and university hackathon recognitions.";
 
 export const source = `const items = [
-  "2025  SAMSUNG SOLVE FOR TOMORROW — TOP 100",
-  "2025  PUNEAGRI HACKATHON — FINALIST",
   "2025  SMART INDIA HACKATHON — GRAND FINALIST",
   "2026  ANVESHAN — NATIONAL FINALIST",
+  "2026  TECHUTSAV — 1ST PLACE",
   "2025  ADCET HACKATHON — WINNER",
-  "2025  IDEA 2.0 — TOP 100",
+  "2025  SAMSUNG SOLVE FOR TOMORROW — TOP 40",
 ];
 
 return (t) => {
@@ -88,11 +86,11 @@ return (t) => {
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

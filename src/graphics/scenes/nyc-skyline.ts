@@ -257,11 +257,11 @@ export default function create({ seed = 77 } = {}) {
   };
 }`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   source,
   explain,
 };
 
-export default module;
+export default sceneModule;

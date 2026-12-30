@@ -193,9 +193,9 @@ export default async function ProjectDetailPage({
           06 // Representative Architecture Excerpt
         </h2>
         <SourceViewer
-          title={`${project.slug}-pipeline.ts`}
+          title={project.codeFilename}
           code={project.codeExcerpt}
-          language="typescript"
+          language={project.codeLanguage}
           explain="Core control/orchestration logic for this system."
         />
       </section>

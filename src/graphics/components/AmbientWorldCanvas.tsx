@@ -176,7 +176,7 @@ export function AmbientWorldCanvas() {
       last = now;
       paintedOnce = true;
 
-      const t = now * 0.001;
+      const t = reduced ? 0 : now * 0.001;
       const px = (pointerRef.current.x - 0.5) * 24;
       const py = (pointerRef.current.y - 0.5) * 16;
 

@@ -34,7 +34,7 @@ export function create(options: SceneOptions = {}) {
   return (t: number) => {
     g.clear();
     g.box(0, 0, meta.cols, meta.rows, KEYS[1]);
-    g.text(3, 1, "CAM_04 // YOLO + NORFAIR PIPELINE [SIMULATED VIEWPORT]", KEYS[2]);
+    g.text(3, 1, "CAM_04 // FFMPEG + MEDIAMTX -> AWS SAGEMAKER (5 CV MODELS)", KEYS[2]);
     g.text(meta.cols - 22, 1, `FRAME ${String(Math.floor(t * 15)).padStart(5, "0")}`, KEYS[4]);
 
     for (let y = 4; y < meta.rows - 3; y += 4) {
@@ -65,7 +65,7 @@ export function create(options: SceneOptions = {}) {
     g.text(
       3,
       meta.rows - 2,
-      "STREAM: RTSP -> MEDIAMTX -> WEBRTC  |  TRACKS: 03 ACTIVE  |  DEMO ONLY",
+      "640P/15FPS | 0.75S SAMPLE | ~325MS SAGEMAKER LATENCY | >90% LESS GPU CALLS",
       KEYS[2],
     );
     return g.frame();
@@ -73,7 +73,7 @@ export function create(options: SceneOptions = {}) {
 }
 
 export const explain =
-  "Simulates a multi-object tracking viewport with YOLO bounding boxes, Norfair track identifiers, centroid crosshairs, and historical trajectory breadcrumbs across a perspective grid.";
+  "Simulates the multi-camera CCTV analytics viewport backed by FFmpeg/MediaMTX edge ingestion (640p/15 FPS, 0.75 s sampling) and batched multi-model AWS SageMaker GPU inference (~325 ms average latency).";
 
 export const source = `const tracks = [
   { id: "ID:04", cls: "PERSON", x: 14, y: 11, w: 12, h: 10, vx: 0.9, co: 2 },
@@ -95,11 +95,11 @@ return (t) => {
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

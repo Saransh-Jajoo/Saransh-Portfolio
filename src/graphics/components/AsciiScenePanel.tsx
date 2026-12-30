@@ -33,12 +33,12 @@ const AUTO_SCENE_PRESETS: Record<
   "computer-vision": {
     seed: 31,
     paletteId: "original",
-    badge: "YOLO + NORFAIR TRACKING STREAM",
+    badge: "FFMPEG + MEDIAMTX + SAGEMAKER",
   },
   "water-treatment": {
     seed: 58,
     paletteId: "cyan",
-    badge: "24×7 IOT GREYWATER PLANT",
+    badge: "ESP32 GREYWATER PIPELINE",
   },
   "cold-storage": {
     seed: 91,
@@ -114,7 +114,7 @@ export function AsciiScenePanel({
           <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_8px_#56d8ff]" />
           <span className="text-ink">{scene.meta.name}</span>
           <span className="hidden text-muted/70 sm:inline">
-            // {subtitle ?? preset.badge}
+            {`// ${subtitle ?? preset.badge}`}
           </span>
         </div>
 

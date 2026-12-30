@@ -7,7 +7,7 @@ import { AsciiScenePanel } from "@/graphics/components/AsciiScenePanel";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Engineering project gallery: AURA-CX, Computer Vision & CCTV Analytics, PunarJAL, SensiCold, and P10 RGB Display System.",
+    "Engineering project gallery: Multi-Camera CCTV Analytics Pipeline, Battery RUL Prediction, AURA-CX, PunarJAL, and P10 RGB Display System.",
 };
 
 export default function ProjectsPage() {
@@ -18,20 +18,20 @@ export default function ProjectsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-              // 02 • ENGINEERING WORKSHOP &amp; CASE STUDIES
+              {"// 02 • ENGINEERING WORKSHOP & CASE STUDIES"}
             </p>
             <h1 className="pixel-title mt-2 text-2xl font-bold text-ink sm:text-4xl">
               FEATURED ENGINEERING SYSTEMS
             </h1>
             <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
-              Each system below features its own dedicated procedural ASCII &amp;
-              pixel-art visualization, problem definition, technical approach,
-              and verified vs. target engineering outcomes.
+              Each system below pairs a dedicated procedural ASCII visualization
+              with its real problem statement, technical architecture, and
+              measured engineering results.
             </p>
           </div>
           <div className="glass-pill inline-flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-xs text-yellow">
             <Layers size={14} />
-            <span>{projects.length} DISTINCT SYSTEMS</span>
+            <span>{`${projects.length} DISTINCT SYSTEMS`}</span>
           </div>
         </div>
       </section>
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
                   className="font-semibold uppercase tracking-[0.14em]"
                   style={{ color: project.accent }}
                 >
-                  {project.code} · {project.category}
+                  {`${project.code} · ${project.category}`}
                 </span>
                 <span className="rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[11px] text-muted">
                   {project.status}
@@ -100,7 +100,7 @@ export default function ProjectsPage() {
                 </div>
               </div>
 
-              {/* Metrics / Targets */}
+              {/* Metrics */}
               <div className="flex flex-wrap gap-2">
                 {project.metrics.map((m) => (
                   <span
@@ -114,7 +114,7 @@ export default function ProjectsPage() {
                           ? "Measured · "
                           : "Spec · "}
                     </span>
-                    <span className="text-ink">{m.label}: </span>
+                    <span className="text-ink">{`${m.label}: `}</span>
                     <span className="font-semibold text-yellow">{m.value}</span>
                   </span>
                 ))}
@@ -142,7 +142,9 @@ export default function ProjectsPage() {
                 <ArrowUpRight size={14} />
               </Link>
               <span className="font-mono text-[11px] text-muted">
-                {project.resultsNote.slice(0, 72)}...
+                {project.resultsNote.length > 74
+                  ? `${project.resultsNote.slice(0, 74)}…`
+                  : project.resultsNote}
               </span>
             </div>
           </article>

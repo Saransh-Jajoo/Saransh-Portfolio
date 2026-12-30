@@ -23,18 +23,18 @@ export const meta = {
 export function create() {
   const g = new Grid(meta.cols, meta.rows);
   const nodes = [
-    { label: "CLIENT / REACT", x: 6, y: 6 },
+    { label: "FFMPEG + MEDIAMTX", x: 6, y: 6 },
     { label: "FASTAPI GATEWAY", x: 36, y: 6 },
-    { label: "REDIS STREAM", x: 68, y: 6 },
+    { label: "STREAMLIT UI", x: 68, y: 6 },
     { label: "POSTGRESQL", x: 6, y: 18 },
-    { label: "PINECONE VEC", x: 36, y: 18 },
+    { label: "CHROMADB VECTOR", x: 36, y: 18 },
     { label: "SAGEMAKER / GPU", x: 68, y: 18 },
   ];
 
   return (t: number) => {
     g.clear();
     g.box(0, 0, meta.cols, meta.rows, KEYS[1]);
-    g.text(3, 1, "BACKEND_TOPOLOGY // FASTAPI + VECTOR DB + ASYNC WORKERS", KEYS[3]);
+    g.text(3, 1, "BACKEND_TOPOLOGY // FASTAPI + VECTOR DB + AWS SAGEMAKER GPU", KEYS[3]);
 
     nodes.forEach((n, i) => {
       const active = Math.floor(t * 2) % nodes.length === i;
@@ -48,28 +48,28 @@ export function create() {
     g.hline(28, 36, 21, "─", KEYS[2]);
     g.hline(58, 68, 21, "─", KEYS[2]);
 
-    g.text(3, meta.rows - 2, "CONTAINERS: DOCKER + K8S  |  TRANSPORT: REST / WEBRTC", KEYS[4]);
+    g.text(3, meta.rows - 2, "CONTAINERS: DOCKER + ECR + S3  |  GPU: ML.G4DN.XLARGE", KEYS[4]);
     return g.frame();
   };
 }
 
 export const explain =
-  "Service topology showing React clients, FastAPI gateways, Redis queues, PostgreSQL, Pinecone vector storage, and cloud GPU inference workers.";
+  "Service topology showing FFmpeg/MediaMTX edge ingestion, FastAPI gateways, Streamlit dashboards, PostgreSQL, ChromaDB vector storage, and containerized AWS SageMaker GPU inference workers.";
 
 export const source = `const nodes = [
-  { label: "CLIENT / REACT", x: 6, y: 6 },
+  { label: "FFMPEG + MEDIAMTX", x: 6, y: 6 },
   { label: "FASTAPI GATEWAY", x: 36, y: 6 },
-  { label: "REDIS STREAM", x: 68, y: 6 },
+  { label: "STREAMLIT UI", x: 68, y: 6 },
   { label: "POSTGRESQL", x: 6, y: 18 },
-  { label: "PINECONE VEC", x: 36, y: 18 },
+  { label: "CHROMADB VECTOR", x: 36, y: 18 },
   { label: "SAGEMAKER / GPU", x: 68, y: 18 },
 ];`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

@@ -47,7 +47,7 @@ export function create() {
     g.text(
       6,
       22,
-      "CONTROLLER: ESP8266 / ESP32   |   READABILITY GAIN: +30-40% (MEASURED)",
+      "CONTROLLER: ESP8266 / ESP32   |   CUSTOM PIXEL-LEVEL RENDERING",
       KEYS[3],
     );
     g.text(
@@ -78,11 +78,11 @@ return (t) => {
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

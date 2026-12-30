@@ -90,11 +90,11 @@ return (t) => {
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

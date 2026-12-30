@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, GraduationCap, Layers, Sparkles } from "lucide-react";
+import { Download, FileText, GraduationCap, Layers, Sparkles } from "lucide-react";
 import { brand } from "@/lib/data";
 import { AsciiScenePanel } from "@/graphics/components/AsciiScenePanel";
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-              // 01 • ABOUT &amp; ENGINEERING PHILOSOPHY
+              {"// 01 • ABOUT & ENGINEERING PHILOSOPHY"}
             </p>
             <h1 className="pixel-title text-2xl font-bold leading-snug text-ink sm:text-4xl">
               BRIDGING INTELLIGENT ALGORITHMS &amp; PHYSICAL SYSTEMS
@@ -45,6 +45,13 @@ export default function AboutPage() {
                 <Download size={14} className="text-cyan" />
                 <span>Download Resume PDF</span>
               </a>
+              <Link
+                href="/resume"
+                className="glass-pill inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:border-yellow hover:text-yellow"
+              >
+                <FileText size={14} />
+                <span>View Web Resume</span>
+              </Link>
             </div>
           </div>
 
@@ -73,7 +80,7 @@ export default function AboutPage() {
                 {brand.education.school}
               </p>
               <p className="mt-2 font-mono text-xs text-cyan">
-                {brand.education.years}
+                {`${brand.education.years} · ${brand.education.location}`}
               </p>
             </div>
           </div>
@@ -88,7 +95,7 @@ export default function AboutPage() {
             className="glass-panel rounded-xl p-6 transition hover:border-cyan/45"
           >
             <div className="flex items-center justify-between font-mono text-xs">
-              <span className="text-yellow">PILLAR // {pillar.code}</span>
+              <span className="text-yellow">{`PILLAR // ${pillar.code}`}</span>
               <Sparkles size={14} className="text-cyan" />
             </div>
             <h2 className="mt-3 text-lg font-semibold text-ink">
@@ -101,7 +108,7 @@ export default function AboutPage() {
         ))}
       </section>
 
-      {/* Areas of Technical Focus & Procedural Skyline Showcase */}
+      {/* Core Areas of Technical Focus & Procedural Skyline Showcase */}
       <section className="glass-panel rounded-2xl p-6 sm:p-8">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-4">
@@ -113,7 +120,9 @@ export default function AboutPage() {
               WHAT I ENGINEER
             </h2>
             <p className="text-sm leading-7 text-muted">
-              {brand.resumeSummary}
+              Focused on full-stack AI systems where real-time computer vision,
+              deep sequence models, LLM workflows, and embedded hardware operate
+              together reliably in production.
             </p>
             <ul className="grid gap-2.5 pt-2 sm:grid-cols-2">
               {brand.disciplines.map((area) => (

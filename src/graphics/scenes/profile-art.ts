@@ -48,7 +48,7 @@ export function create(options: SceneOptions = {}) {
       }
     }
 
-    g.text(3, meta.rows - 2, "ADCET B.TECH CSE  |  CGPA 8.35/10  |  INDIA", KEYS[4]);
+    g.text(3, meta.rows - 2, "ADCET B.TECH CSE  |  CGPA 8.55/10  |  INDIA", KEYS[4]);
     return g.frame();
   };
 }
@@ -66,11 +66,11 @@ export const source = `for (let y = 3; y < rows - 3; y++)
       g.set(x, y, ring > 0.75 ? "█" : "▒", KEYS[ring > 0.75 ? 4 : 3]);
   }`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

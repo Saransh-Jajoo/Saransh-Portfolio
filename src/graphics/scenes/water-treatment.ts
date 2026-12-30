@@ -24,17 +24,17 @@ export function create() {
   const g = new Grid(meta.cols, meta.rows);
   const stages = [
     { id: "01", name: "INLET", x: 4 },
-    { id: "02", name: "SCREEN", x: 19 },
-    { id: "03", name: "BIO-FLT", x: 34 },
+    { id: "02", name: "PACL_DS", x: 19 },
+    { id: "03", name: "EC_CELL", x: 34 },
     { id: "04", name: "CARBON", x: 49 },
-    { id: "05", name: "SENSOR", x: 64 },
+    { id: "05", name: "SENSORS", x: 64 },
     { id: "06", name: "REUSE", x: 79 },
   ];
 
   return (t: number) => {
     g.clear();
     g.box(0, 0, meta.cols, meta.rows, KEYS[1]);
-    g.text(3, 1, "PUNARJAL // IOT GREYWATER TREATMENT & 24x7 QUALITY TELEMETRY", KEYS[3]);
+    g.text(3, 1, "PUNARJAL // AUTOMATED GREYWATER TREATMENT & ESP32 TELEMETRY", KEYS[3]);
 
     stages.forEach((s, i) => {
       g.box(s.x, 9, 13, 11, KEYS[2]);
@@ -59,7 +59,7 @@ export function create() {
     g.text(
       6,
       24,
-      "TELEMETRY BUS: pH | TDS | TURBIDITY | FLOW_RATE -> ESP32 -> MQTT (ILLUSTRATIVE)",
+      "TELEMETRY BUS: pH | TDS | TURBIDITY -> ESP32 -> BLYNK & THINGSPEAK",
       KEYS[5],
     );
     return g.frame();
@@ -67,14 +67,14 @@ export function create() {
 }
 
 export const explain =
-  "Six-stage greywater treatment train (Inlet, Screening, Bio-Filtration, Carbon Polish, Sensor Array, Reuse Tank) with animated water levels ('≈'/'~') and directional pipe valves.";
+  "Six-stage greywater treatment train (Inlet, Flow-Controlled PACL Dosing, Electrocoagulation, Activated Carbon, pH/TDS/Turbidity Sensors, Reuse) streaming live ESP32 telemetry to Blynk and ThingSpeak.";
 
 export const source = `const stages = [
   { id: "01", name: "INLET", x: 4 },
-  { id: "02", name: "SCREEN", x: 19 },
-  { id: "03", name: "BIO-FLT", x: 34 },
+  { id: "02", name: "PACL_DS", x: 19 },
+  { id: "03", name: "EC_CELL", x: 34 },
   { id: "04", name: "CARBON", x: 49 },
-  { id: "05", name: "SENSOR", x: 64 },
+  { id: "05", name: "SENSORS", x: 64 },
   { id: "06", name: "REUSE", x: 79 },
 ];
 
@@ -90,11 +90,11 @@ return (t) => {
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;

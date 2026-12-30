@@ -43,6 +43,11 @@ export function useAsciiPlayer(
 ) {
   const atlasRef = useRef(new GlyphAtlas());
   const drawRef = useRef<((t: number) => AsciiFrame) | null>(null);
+  const onFrameRef = useRef(onFrame);
+
+  useEffect(() => {
+    onFrameRef.current = onFrame;
+  }, [onFrame]);
 
   useEffect(() => {
     drawRef.current = scene.default({ seed });
@@ -120,13 +125,13 @@ export function useAsciiPlayer(
         atlas: atlasRef.current,
         dpr,
       });
-      onFrame?.(finalFrame, t);
+      onFrameRef.current?.(finalFrame, t);
     };
 
     render(1.2);
 
     const loop = (now: number) => {
-      if (stopped) return;
+      if (stopped || reduce) return;
       raf = requestAnimationFrame(loop);
       if (!visible || !playing || document.hidden) {
         prev = now;
@@ -150,7 +155,9 @@ export function useAsciiPlayer(
     const ro = new ResizeObserver(() => render(elapsed));
     ro.observe(wrap);
 
-    raf = requestAnimationFrame(loop);
+    if (!reduce && playing) {
+      raf = requestAnimationFrame(loop);
+    }
 
     return () => {
       stopped = true;
@@ -169,6 +176,5 @@ export function useAsciiPlayer(
     charPreset,
     density,
     ink,
-    onFrame,
   ]);
 }

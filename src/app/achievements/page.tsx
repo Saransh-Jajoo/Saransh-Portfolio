@@ -6,7 +6,7 @@ import { AsciiScenePanel } from "@/graphics/components/AsciiScenePanel";
 export const metadata: Metadata = {
   title: "Achievements",
   description:
-    "Verified national and institutional achievements: Samsung Solve for Tomorrow 2025 Top 100, SIH 2025 Grand Finalist, Anveshan 2026 National Finalist, ADCET Hackathon 2025 Winner.",
+    "Verified national and institutional achievements: Smart India Hackathon 2025 Grand Finalist, Anveshan 2026 National Finalist, TechUtsav 2026 1st Place, ADCET Hackathon 2025 Winner, Samsung Solve for Tomorrow 2025 Top 40.",
 };
 
 export default function AchievementsPage() {
@@ -17,19 +17,19 @@ export default function AchievementsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-              // 05 • VERIFIED HACKATHONS &amp; HONORS
+              {"// 05 • VERIFIED HACKATHONS & HONORS"}
             </p>
             <h1 className="pixel-title mt-2 text-2xl font-bold text-ink sm:text-4xl">
               RECOGNITION &amp; MILESTONES
             </h1>
             <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
               Verified competition results from national innovation programs,
-              hardware hackathons, and student research conventions.
+              hardware &amp; AI hackathons, and student research conventions.
             </p>
           </div>
           <div className="glass-pill inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs text-yellow">
             <Trophy size={15} />
-            <span>{achievements.length} VERIFIED HONORS</span>
+            <span>{`${achievements.length} VERIFIED HONORS`}</span>
           </div>
         </div>
       </section>

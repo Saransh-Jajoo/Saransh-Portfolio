@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
+import { Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { brand, experience } from "@/lib/data";
 import { AsciiScenePanel } from "@/graphics/components/AsciiScenePanel";
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Professional engineering experience: Embedded Systems Intern at iThink Software Labs and Member at e-Yantra Robotics Club, ADCET.",
+    "Industry engineering experience: Computer Vision / AI Intern at Saakh and IoT Intern at iThink Software Labs.",
 };
 
 export default function ExperiencePage() {
@@ -15,15 +15,15 @@ export default function ExperiencePage() {
       {/* Header */}
       <section className="glass-panel rounded-2xl p-6 sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-          // 04 • PROFESSIONAL &amp; ENGINEERING TIMELINE
+          {"// 04 • PROFESSIONAL & ENGINEERING TIMELINE"}
         </p>
         <h1 className="pixel-title mt-2 text-2xl font-bold text-ink sm:text-4xl">
           EXPERIENCE &amp; FIELD DEPLOYMENTS
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
-          Hands-on industry internship work optimizing ESP8266/ESP32 P10 RGB LED
-          display systems alongside embedded robotics and sensor-control
-          engineering.
+          Industry internships spanning real-time multi-camera computer vision
+          on AWS SageMaker GPUs at Saakh and sub-200 ms industrial P10 RGB LED
+          IoT display firmware at iThink Software Labs.
         </p>
       </section>
 
@@ -42,7 +42,7 @@ export default function ExperiencePage() {
                     style={{ color: item.accent }}
                   >
                     <Briefcase size={14} />
-                    {item.code} · {item.badge}
+                    {`${item.code} · ${item.badge}`}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-ink">
                     <Calendar size={12} className="text-cyan" />
@@ -54,9 +54,13 @@ export default function ExperiencePage() {
                   <h2 className="pixel-title text-xl font-bold text-ink sm:text-2xl">
                     {item.role}
                   </h2>
-                  <p className="mt-1 font-mono text-sm text-yellow">
-                    {item.org}
-                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm">
+                    <span className="text-yellow">{item.org}</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-muted">
+                      <MapPin size={12} className="text-cyan" />
+                      {item.location}
+                    </span>
+                  </div>
                 </div>
 
                 <p className="text-sm leading-7 text-muted">{item.summary}</p>
@@ -100,14 +104,14 @@ export default function ExperiencePage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-cyan">
-              ACADEMIC FOUNDATION // {brand.education.years}
+              {`ACADEMIC FOUNDATION // ${brand.education.years} · ${brand.education.location}`}
             </p>
             <h2 className="mt-1 text-xl font-semibold text-ink">
-              {brand.education.degree} — {brand.education.school}
+              {`${brand.education.degree} — ${brand.education.school}`}
             </h2>
           </div>
           <span className="rounded-lg border border-yellow/40 bg-yellow/10 px-4 py-2 font-mono text-sm font-bold text-yellow">
-            CGPA: {brand.education.cgpa}
+            {`CGPA: ${brand.education.cgpa}`}
           </span>
         </div>
       </section>

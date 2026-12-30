@@ -1,67 +1,84 @@
 import type { SceneId } from "@/graphics/engine/sceneRegistry";
 
+export const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/+$/, "") || "";
+
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://saransh-jajoo.github.io/Saransh-Portfolio";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${basePath}${path}`;
+}
+
 export const brand = {
   id: "SARANSH.EXE",
-  subtitle: "",
+  subtitle: "PERSONAL ENGINEERING PORTFOLIO / INDIA",
   name: "Saransh Jajoo",
   headline: "Engineering Intelligence Beyond Boundaries.",
   roleLine:
-    "AI & Machine Learning Engineer | Computer Vision | Embedded Systems & IoT",
+    "AI / Machine Learning Engineer | Computer Vision | Embedded Systems & IoT",
   disciplinesTag: "// AI • ML • COMPUTER VISION • EMBEDDED • IoT",
   disciplines: [
     "AI & Machine Learning",
-    "Computer Vision",
-    "Embedded Systems",
-    "IoT",
-    "Backend & Software Engineering",
+    "Computer Vision & GenAI",
+    "MLOps & Cloud Serving",
+    "Backend & Data Systems",
+    "Embedded Systems & IoT",
   ],
   intro:
     "I build intelligent systems combining AI, computer vision, embedded hardware, and scalable software to solve real-world engineering problems.",
   resumeSummary:
-    "Computer Science Engineering undergraduate with interests in Embedded Systems, IoT, Robotics, and Artificial Intelligence. Passionate about designing and developing innovative engineering solutions that combine hardware and software to address real-world challenges while continuously learning and applying emerging technologies.",
+    "Computer Science Engineering undergraduate focused on developing and deploying AI systems for real-world applications. Combines strengths in computer vision, applied machine learning, and edge-to-cloud integration with hands-on experience in embedded systems. Brings a multidisciplinary engineering perspective shaped by industry experience and national-level innovation competitions.",
   aboutParagraphs: [
-    "I build intelligent systems at the intersection of artificial intelligence, computer vision, embedded hardware, IoT, and software engineering.",
-    "My work involves developing machine learning applications, intelligent video analytics, connected hardware systems, sensor-based monitoring solutions, and scalable software architectures.",
-    "I enjoy understanding engineering problems from their fundamentals and translating ideas into practical, working implementations that connect digital intelligence with the physical world.",
+    "I am a Computer Science Engineering undergraduate focused on developing and deploying AI systems for real-world applications across computer vision, applied machine learning, and edge-to-cloud architectures.",
+    "My work spans low-latency multi-camera CCTV pipelines on AWS SageMaker GPUs, predictive maintenance deep learning models, LLM-driven complaint intelligence platforms, and ESP32/ESP8266 connected hardware.",
+    "I approach engineering from first principles—connecting physical sensors and edge video streams directly to containerized ML inference, clean FastAPI backends, and practical dashboards.",
   ],
   philosophy: [
     {
       code: "01",
       title: "First-Principles Systems Thinking",
       detail:
-        "Understanding the full signal chain—from physical sensors and microcontroller registers to backend APIs, vector indexes, and model inference.",
+        "Understanding the full signal chain—from edge cameras and ESP32 sensor buses to FFmpeg transcoding, FastAPI services, vector databases, and GPU inference.",
     },
     {
       code: "02",
-      title: "Hardware + Software Co-Design",
+      title: "Edge-to-Cloud Efficiency",
       detail:
-        "Building architectures where embedded firmware (ESP32/ESP8266), edge telemetry (MQTT/WebRTC), and cloud AI services operate as one cohesive system.",
+        "Designing practical pipelines that balance model accuracy with real latency and compute budgets—such as frame sampling, edge transcoding, and multi-model batching.",
     },
     {
       code: "03",
-      title: "Honest Engineering Execution",
+      title: "Rigorous Evaluation & Execution",
       detail:
-        "Prioritizing real prototypes, inspectable pipelines, and measured latency/readability gains over inflated claims.",
+        "Prioritizing leak-free validation splits, measured latency/MAE metrics, and deployable hardware-software prototypes over inflated claims.",
     },
   ],
   statusFooter: {
-    disciplines: "AI / ML / CV / EMBEDDED / IOT",
+    disciplines: "AI / ML / CV / EMBEDDED / IoT",
     focus: "COMPUTER VISION & INTELLIGENT SYSTEMS",
-    status: "STATUS: BUILDING",
+    status: "BUILDING",
   },
   education: {
     school:
       "Annasaheb Dange College of Engineering and Technology (ADCET), Ashta",
-    degree: "B.Tech in Computer Science Engineering",
-    years: "2023 – Present",
-    cgpa: "8.35/10",
+    degree: "B.Tech, Computer Science Engineering",
+    years: "2023 – April 2027",
+    cgpa: "8.55/10",
+    location: "Maharashtra, India",
   },
   contact: {
     email: "saranshjajoo42@gmail.com",
     phone: "+91-8080301842",
+    phoneHref: "tel:+918080301842",
+    location: "Kolhapur, India",
+    linkedin: "https://www.linkedin.com/in/saransh-jajoo/",
     github: "https://github.com/Saransh-Jajoo",
-    resumePdf: "/assets/Saransh_Resume_Saakh.pdf",
-    portraitSrc: "/assets/saransh-original.jpg",
+    resumePdf: withBasePath("/assets/Saransh_Resume_Final.pdf"),
+    portraitSrc: withBasePath("/assets/saransh-original.jpg"),
+    heroSceneSrc: withBasePath("/assets/hero-scene-clean.png"),
   },
 } as const;
 
@@ -99,310 +116,318 @@ export type Project = {
   technologies: string[];
   resultsNote: string;
   metrics: ProjectMetric[];
+  codeLanguage: "python" | "cpp";
+  codeFilename: string;
   codeExcerpt: string;
   github?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "aura-cx",
-    code: "SYS // 01",
-    name: "AURA-CX",
-    subtitle: "AI-Powered Omnichannel Customer Experience Orchestrator",
-    category: "AI • SaaS • Backend Engineering",
-    scene: "omnichannel",
-    accent: "#9B7CFF",
-    status: "Architecture & Prototype Platform",
-    summary:
-      "An AI-powered customer support platform integrating 4+ communication channels into a unified support command center with vector-similarity identity resolution and hybrid RAG.",
-    problem:
-      "Customer conversations arrive fragmented across voice, email, chat, and messaging channels. Support teams lose context across channel switches, causing slow responses and repeated identity verification.",
-    approach: [
-      "Normalize events from 4+ communication channels into a unified ingestion pipeline.",
-      "Use vector-similarity matching in Pinecone to resolve fragmented customer identities into a single 360-degree profile.",
-      "Combine structured PostgreSQL/Redis state with semantic retrieval (hybrid RAG) before orchestrating AI-assisted responses with Gemini.",
-    ],
-    architecture: [
-      "Multi-Channel Ingestion Adapters (4+ Channels)",
-      "Vector-Similarity Identity Resolution Engine (Pinecone)",
-      "360-Degree Customer Profile Store (PostgreSQL + Redis)",
-      "Hybrid Retrieval-Augmented Generation Pipeline (Gemini + FastAPI)",
-      "Sentiment Analytics & Customer Clustering Workflows",
-      "Unified Operator Command Center",
-    ],
-    features: [
-      "4+ communication channel integration into one command center",
-      "Vector-similarity customer identity resolution",
-      "Unified 360-degree customer context profiles",
-      "Real-time sentiment analytics and customer clustering",
-      "Hybrid RAG response assistance",
-    ],
-    contributions: [
-      "Architected the omnichannel support platform integrating 4+ communication channels.",
-      "Developed vector-similarity-based identity resolution to construct 360-degree customer profiles across fragmented channels.",
-      "Engineered sentiment analytics and clustering workflows designed around clear response-time, automation, and retention targets.",
-    ],
-    technologies: [
-      "Python",
-      "FastAPI",
-      "Gemini",
-      "Pinecone",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "Vector Search",
-    ],
-    resultsNote:
-      "Designed around engineering targets of ~180-second response time, 70% Tier-1 support automation, and 15% churn reduction. These are clearly labeled as design targets rather than verified production metrics.",
-    metrics: [
-      { label: "Response-Time Target", value: "~180s", kind: "target" },
-      { label: "Tier-1 Automation Target", value: "70%", kind: "target" },
-      { label: "Churn Reduction Target", value: "15%", kind: "target" },
-    ],
-    codeExcerpt: `// AURA-CX: Vector identity resolution + hybrid RAG orchestration
-async function handleInboundChannelEvent(event: ChannelEvent) {
-  const vector = await embedder.encode(event.transcript);
-  const identity = await identityResolver.matchOrMerge(event.sender, vector);
-  const profile360 = await profileStore.get360Profile(identity.customerId);
-  const contextChunks = await pinecone.query({ vector, topK: 5 });
-  return geminiOrchestrator.draftResponse({ event, profile360, contextChunks });
-}`,
-  },
-  {
     slug: "computer-vision",
-    code: "SYS // 02",
-    name: "Computer Vision & CCTV Analytics",
-    subtitle: "Multi-Object Tracking, Trajectory Analysis & WebRTC Streaming",
-    category: "AI • Computer Vision • Video Analytics",
+    code: "SYS // 01",
+    name: "Multi-Camera CCTV Analytics Pipeline",
+    subtitle: "Edge-to-Cloud Real-Time Computer Vision on AWS SageMaker",
+    category: "Computer Vision • MLOps • Edge-to-Cloud",
     scene: "computer-vision",
     accent: "#56D8FF",
-    status: "Experimental Video Analytics Pipeline",
+    status: "Production Internship Pipeline (Saakh)",
     summary:
-      "Intelligent video analytics pipeline combining CCTV stream ingestion, YOLO object detection, Norfair multi-object tracking, trajectory/displacement analysis, and low-latency WebRTC delivery via MediaMTX.",
+      "Real-time multi-camera CCTV analytics pipeline serving live detection overlays across 5 CV models at ~325 ms average SageMaker GPU latency while cutting cloud GPU inference calls by >90%.",
     problem:
-      "Raw CCTV feeds generate continuous video streams without structured spatial telemetry. Turning raw frames into actionable movement intelligence requires coupling detection with persistent multi-object tracking and low-latency delivery.",
-    approach: [
-      "Ingest RTSP/CCTV feeds into an OpenCV frame processing pipeline.",
-      "Run YOLO object detection for person and vehicle classes and pass centroids/boxes into Norfair for persistent multi-object tracking.",
-      "Compute object trajectories and frame-to-frame displacement vectors, streaming annotated output via MediaMTX and WebRTC with AWS SageMaker inference integration.",
-    ],
+      "Streaming raw high-resolution feeds from distributed LAN CCTV cameras directly to cloud GPUs creates prohibitive bandwidth, compute costs, and multi-model latency bottlenecks.",
+    approach:
+      [
+        "Ingest distributed LAN cameras at the edge using FFmpeg and MediaMTX with 640p/15 FPS transcoding and 0.75 s frame sampling.",
+        "Batch multi-model requests into single-payload inference calls to cut cloud GPU invocations by >90%.",
+        "Build custom AWS SageMaker inference handlers packaged via Docker, Amazon ECR, and S3 running on ml.g4dn.xlarge GPUs across 5 vision models.",
+      ],
     architecture: [
-      "CCTV / RTSP Video Stream Ingestion",
-      "OpenCV Frame Decoding & Preprocessing",
-      "YOLO Person & Vehicle Detection Stage",
-      "Norfair Multi-Object Tracker & ID Persistence",
-      "Trajectory & Displacement Vector Analytics",
-      "MediaMTX + WebRTC Low-Latency Stream Delivery",
-      "AWS SageMaker Cloud Inference Integration",
+      "Distributed LAN Camera Ingestion (FFmpeg + MediaMTX)",
+      "Edge Transcoding (640p / 15 FPS) & 0.75 s Frame Sampler",
+      "Single-Payload Multi-Model Batch Dispatcher",
+      "Custom AWS SageMaker Inference Handlers (Docker / ECR / S3)",
+      "ml.g4dn.xlarge GPU Serving (Object, Fire/Smoke, Pose, InsightFace/OSNet Re-ID, YOLOE)",
+      "Real-Time Annotated Detection Overlay Delivery",
     ],
     features: [
-      "Person and vehicle bounding-box detection with YOLO",
-      "Persistent tracking IDs across frames using Norfair",
-      "Object trajectory trails and displacement analysis",
-      "Low-latency WebRTC video streaming through MediaMTX",
-      "AWS SageMaker inference integration path",
+      "Live detection overlays served at ~325 ms average SageMaker model latency",
+      "5 production CV models: object, fire/smoke, pose, InsightFace/OSNet Re-ID, and YOLOE segmentation",
+      ">90% reduction in cloud GPU inference calls via edge sampling & batching",
+      "Containerized GPU serving pipeline on ml.g4dn.xlarge using Docker, ECR, and S3",
     ],
     contributions: [
-      "Built the CCTV ingestion, YOLO detection, and Norfair multi-object tracking pipeline.",
-      "Implemented object trajectory history and movement displacement analysis.",
-      "Integrated MediaMTX and WebRTC for real-time stream viewing alongside AWS SageMaker inference experiments.",
+      "Built the real-time multi-camera CCTV analytics pipeline serving live detection overlays at ~325 ms average SageMaker model latency.",
+      "Engineered custom AWS SageMaker inference handlers and containerized serving (Docker, ECR, S3) on ml.g4dn.xlarge GPUs supporting 5 CV models.",
+      "Integrated edge-to-cloud video ingestion for distributed LAN cameras (FFmpeg, MediaMTX), cutting cloud GPU inference calls by >90%.",
     ],
     technologies: [
       "Python",
       "YOLO",
-      "Norfair",
+      "YOLOE",
       "OpenCV",
-      "WebRTC",
-      "MediaMTX",
+      "InsightFace / OSNet",
       "AWS SageMaker",
+      "Docker",
+      "Amazon ECR",
+      "S3",
+      "FFmpeg",
+      "MediaMTX",
     ],
     resultsNote:
-      "Experimental engineering pipeline and interactive procedural simulation. No fabricated mAP percentages, FPS claims, or commercial deployment metrics are stated.",
+      "Built during the Computer Vision / AI Internship at Saakh (Sep 2026 – Present) with measured ~325 ms average SageMaker latency and >90% reduction in cloud GPU inference calls.",
     metrics: [
-      { label: "Detection & Tracking", value: "YOLO + Norfair", kind: "architecture" },
-      { label: "Stream Transport", value: "MediaMTX / WebRTC", kind: "architecture" },
-      { label: "Cloud Inference", value: "AWS SageMaker", kind: "architecture" },
+      { label: "Avg SageMaker Latency", value: "~325 ms", kind: "measured" },
+      { label: "GPU Call Reduction", value: ">90%", kind: "measured" },
+      { label: "Active CV Models", value: "5 Models", kind: "architecture" },
     ],
-    codeExcerpt: `# YOLO detection -> Norfair tracking -> trajectory displacement
-detections = yolo_detector(frame)
-norfair_inputs = [Detection(points=bbox_center(d.box)) for d in detections]
-tracked = tracker.update(detections=norfair_inputs)
-for obj in tracked:
-    trajectories[obj.id].append(obj.estimate[0])
-    displacement = np.linalg.norm(trajectories[obj.id][-1] - trajectories[obj.id][0])`,
+    codeLanguage: "python",
+    codeFilename: "sagemaker_batch_pipeline.py",
+    codeExcerpt: `# Edge 0.75s frame sampling + single-payload multi-model SageMaker batch
+frame_640p = ffmpeg_transcoder.read_sampled_frame(interval_sec=0.75)
+payload = encode_batch_payload(frame_640p, models=["object", "fire", "pose", "reid", "yoloe"])
+detections = sagemaker_runtime.invoke_endpoint(
+    EndpointName="saakh-cv-g4dn-multi",
+    ContentType="application/octet-stream",
+    Body=payload,
+)`,
+  },
+  {
+    slug: "battery-rul",
+    code: "SYS // 02",
+    name: "Battery Remaining Useful Life (RUL) Prediction",
+    subtitle: "Predictive Maintenance ML/DL Pipeline on NASA Li-Ion Data",
+    category: "Applied ML • Deep Learning • Predictive Maintenance",
+    scene: "battery-rul",
+    accent: "#FECC1B",
+    status: "Deployed FastAPI + Streamlit Pipeline",
+    summary:
+      "End-to-end predictive maintenance pipeline on NASA lithium-ion battery degradation data benchmarking classical ensembles and sequence deep learning models, achieving 11.88-cycle MAE with strict battery-level splits.",
+    problem:
+      "Random row-level train/test splits on battery degradation datasets cause severe temporal data leakage and unrealistic accuracy. Reliable RUL forecasting requires battery-wise generalization and clean deployment.",
+    approach: [
+      "Preprocess NASA Li-ion charge/discharge cycle features and enforce strict battery-level train/validation/test splits to eliminate data leakage.",
+      "Benchmark Random Forest, Gradient Boosting, XGBoost, LSTM+Attention, and Transformer architectures under identical battery-wise MAE evaluation.",
+      "Expose the trained inference pipeline through a FastAPI backend paired with an interactive Streamlit monitoring dashboard.",
+    ],
+    architecture: [
+      "NASA Li-Ion Cycle Ingestion & Feature Extraction (NumPy / Pandas)",
+      "Leak-Free Battery-Level Splitting & Cross-Validation",
+      "Model Benchmark Suite (RF, GB, XGBoost, LSTM+Attention, Transformer)",
+      "FastAPI REST Inference Service",
+      "Interactive Streamlit Degradation & RUL Dashboard",
+    ],
+    features: [
+      "11.88-cycle MAE achieved on strict battery-wise evaluation",
+      "Zero data leakage via battery-level train/test partitioning",
+      "5 model families benchmarked from XGBoost to LSTM+Attention and Transformers",
+      "Production-style FastAPI prediction service + interactive Streamlit dashboard",
+    ],
+    contributions: [
+      "Built the predictive-maintenance pipeline on NASA Li-ion degradation data evaluating Random Forest, Gradient Boosting, XGBoost, LSTM+Attention, and Transformer architectures.",
+      "Achieved 11.88-cycle MAE on battery-wise evaluation using battery-level splits to prevent data leakage.",
+      "Deployed the prediction pipeline through a FastAPI backend and interactive Streamlit dashboard.",
+    ],
+    technologies: [
+      "Python",
+      "XGBoost",
+      "PyTorch",
+      "Scikit-learn",
+      "LSTM + Attention",
+      "Transformers",
+      "FastAPI",
+      "Streamlit",
+      "NumPy",
+      "Pandas",
+    ],
+    resultsNote:
+      "Evaluated strictly on unseen batteries (battery-level splits) achieving 11.88-cycle MAE across NASA Li-ion degradation trajectories.",
+    metrics: [
+      { label: "Battery-Wise MAE", value: "11.88 cycles", kind: "measured" },
+      { label: "Architectures Evaluated", value: "5 Models", kind: "architecture" },
+      { label: "Deployment Stack", value: "FastAPI + Streamlit", kind: "architecture" },
+    ],
+    codeLanguage: "python",
+    codeFilename: "battery_rul_eval.py",
+    codeExcerpt: `# Battery-wise split evaluation preventing cross-cycle leakage
+train_df, test_df = split_by_battery_id(nasa_cycles, holdout_batteries=["B0018"])
+preds = best_model.predict(test_df[FEATURE_COLS])
+mae_cycles = mean_absolute_error(test_df["rul_cycles"], preds)  # 11.88 cycles`,
+  },
+  {
+    slug: "aura-cx",
+    code: "SYS // 03",
+    name: "AURA-CX: AI Customer Experience Platform",
+    subtitle: "Multi-Channel Complaint Intelligence & Golden Profile Engine",
+    category: "GenAI • LLMs • Backend Engineering",
+    scene: "omnichannel",
+    accent: "#9B7CFF",
+    status: "Multi-Channel AI Platform",
+    summary:
+      "Multi-channel complaint intelligence platform integrating customer feedback from email, social media, and manual submissions with embedding-based Golden Profile matching (>0.92 cosine similarity) and automated LLM workflows.",
+    problem:
+      "Customer complaints arrive fragmented across email, social media, and manual tickets—creating duplicate records, missed escalations, and disconnected customer history.",
+    approach: [
+      "Normalize inbound complaints from email, social media, and manual submissions into a unified PostgreSQL + Vector DB schema.",
+      "Run embedding-based identity resolution and Golden Profile matching achieving cosine similarity above 0.92.",
+      "Orchestrate LLM workflows for sentiment analysis, complaint classification, duplicate clustering, priority scoring, and automated escalation.",
+    ],
+    architecture: [
+      "Multi-Channel Feedback Ingestion (Email, Social Media, Manual)",
+      "Embedding-Based Identity Resolution & Golden Profile Matcher",
+      "Vector Database (ChromaDB) + Structured PostgreSQL Store",
+      "LLM Analysis Engine (Sentiment, Classification, Priority Scoring)",
+      "Duplicate Clustering & Automated Escalation Orchestrator (FastAPI)",
+    ],
+    features: [
+      "Unified complaint ingestion across email, social media, and manual submissions",
+      "Embedding-based Golden Profile matching achieving >0.92 cosine similarity",
+      "Automated LLM sentiment analysis, classification, and priority scoring",
+      "Duplicate complaint clustering and rule/LLM-driven escalation workflows",
+    ],
+    contributions: [
+      "Designed the multi-channel complaint intelligence platform integrating feedback from email, social media, and manual submissions.",
+      "Implemented embedding-based identity resolution and Golden Profile matching achieving cosine similarity above 0.92.",
+      "Developed LLM workflows for sentiment analysis, complaint classification, duplicate clustering, priority scoring, and automated escalation.",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "LLMs",
+      "RAG",
+      "NLP",
+      "PostgreSQL",
+      "ChromaDB",
+      "Vector Similarity Search",
+    ],
+    resultsNote:
+      "Embedding-based Golden Profile identity resolution achieved >0.92 cosine similarity across multi-channel customer feedback records.",
+    metrics: [
+      { label: "Golden Profile Similarity", value: "> 0.92", kind: "measured" },
+      { label: "Ingestion Channels", value: "Email + Social + Manual", kind: "architecture" },
+      { label: "LLM Workflows", value: "5 Automated Stages", kind: "architecture" },
+    ],
+    codeLanguage: "python",
+    codeFilename: "aura_cx_triage.py",
+    codeExcerpt: `# AURA-CX: Golden Profile matching + automated LLM complaint triage
+embedding = embedder.encode(complaint.text)
+match = vector_db.query_golden_profile(embedding, min_cosine=0.92)
+triage = llm_pipeline.analyze(
+    complaint=complaint,
+    profile=match.profile,
+    tasks=["sentiment", "classify", "cluster", "priority", "escalate"],
+)`,
   },
   {
     slug: "punarjal",
-    code: "SYS // 03",
-    name: "PunarJAL",
-    subtitle: "IoT-Enabled Greywater Management System",
+    code: "SYS // 04",
+    name: "PunarJAL: IoT Greywater Treatment",
+    subtitle: "Automated Sensor-Driven Filtration & Real-Time ESP32 Telemetry",
     category: "IoT • Embedded Systems • Sustainability",
     scene: "water-treatment",
     accent: "#4285FF",
-    status: "Award-Winning IoT Hardware Prototype",
+    status: "Award-Winning IoT Hardware System",
     summary:
-      "An IoT-enabled greywater treatment and 24×7 water-quality monitoring solution focused on sustainable water reuse across residential, institutional, and community deployments.",
+      "Automated greywater treatment pipeline integrating pH/TDS/Turbidity sensor-based monitoring, flow-controlled PACL dosing, electrocoagulation, and activated carbon filtration with real-time ESP32 telemetry on Blynk and ThingSpeak.",
     problem:
-      "Domestic and institutional greywater is frequently wasted or discharged untreated because conventional systems lack affordable automated sensing, stage-wise treatment control, and continuous quality visibility.",
+      "Greywater reuse in residential and institutional settings often fails due to manual chemical dosing, inconsistent filtration monitoring, and lack of real-time water-quality visibility.",
     approach: [
-      "Integrate real-time environmental and water-quality sensors across filtration and treatment stages.",
-      "Automate pump and valve actuation on the microcontroller while streaming 24×7 quality telemetry for supervision.",
-      "Design a modular architecture scalable from single households to institutional and community installations.",
+      "Interface pH, TDS, and Turbidity sensors with an ESP32 controller to continuously measure water quality across treatment stages.",
+      "Automate flow-controlled PACL coagulant dosing, electrocoagulation chambers, and activated carbon filtration.",
+      "Stream real-time quality metrics and treatment state to Blynk and ThingSpeak dashboards for continuous remote supervision.",
     ],
     architecture: [
-      "Greywater Inlet & Primary Screening Stage",
-      "Multi-Stage Filtration & Treatment Chambers",
-      "Real-Time Environmental & Water-Quality Sensor Array",
-      "Microcontroller Automated Treatment Control Unit",
-      "24×7 IoT Telemetry & Quality Monitoring Dashboard",
-      "Safe Reuse Storage & Discharge Routing",
+      "pH, TDS & Turbidity Sensor Array",
+      "ESP32 Embedded Control & Actuation Unit",
+      "Flow-Controlled PACL Dosing & Electrocoagulation Stage",
+      "Activated Carbon Filtration & Reuse Routing",
+      "Blynk + ThingSpeak Cloud Telemetry & Process Tracking",
     ],
     features: [
-      "Automated sensing and stage-wise treatment control",
-      "24×7 real-time water quality monitoring via environmental sensors",
-      "Closed-loop valve/pump actuation for safe reuse routing",
-      "Scalable architecture for residential, institutional, and community deployment",
+      "Real-time pH, TDS, and Turbidity monitoring via ESP32",
+      "Automated flow-controlled PACL dosing and electrocoagulation",
+      "Activated carbon final-stage filtration for safe greywater reuse",
+      "Live cloud telemetry and process tracking via Blynk and ThingSpeak",
     ],
     contributions: [
-      "Developed the IoT-enabled greywater treatment and monitoring architecture focused on sustainable water reuse.",
-      "Implemented automated sensing and treatment control supporting 24×7 water-quality monitoring through real-time environmental sensors.",
-      "Designed a scalable deployment model suitable for residential, institutional, and community-scale use.",
+      "Engineered the automated greywater treatment pipeline integrating sensor-based monitoring, flow-controlled PACL dosing, electrocoagulation, and activated carbon filtration.",
+      "Integrated ESP32-based telemetry with Blynk and ThingSpeak for real-time water-quality monitoring and treatment process tracking.",
     ],
     technologies: [
       "ESP32",
       "Embedded C/C++",
-      "Environmental Sensors",
-      "Sensor Interfacing",
-      "GPIO / ADC",
-      "MQTT / IoT Telemetry",
+      "pH / TDS / Turbidity Sensors",
+      "Sensor Integration",
+      "Blynk",
+      "ThingSpeak",
     ],
     resultsNote:
-      "Validated in national and university hackathons (ADCET Hackathon 2025 Winner, SIH hardware prototyping). Telemetry values in the canvas preview are illustrative.",
+      "Validated through working hardware prototyping and national/institutional innovation competitions (SIH 2025 Grand Finalist, ADCET Hackathon 2025 Winner).",
     metrics: [
-      { label: "Quality Monitoring", value: "24×7 Real-Time", kind: "architecture" },
-      { label: "Deployment Scale", value: "3-Tier Scalable", kind: "architecture" },
+      { label: "Water Quality Array", value: "pH / TDS / Turbidity", kind: "architecture" },
+      { label: "Treatment Pipeline", value: "PACL + EC + Carbon", kind: "architecture" },
+      { label: "IoT Telemetry", value: "Blynk + ThingSpeak", kind: "architecture" },
     ],
-    codeExcerpt: `// PunarJAL automated sensing & treatment routing loop
-WaterMetrics m = sampleQualitySensors();
-if (m.turbidity <= TURBIDITY_SAFE && m.ph >= 6.5f && m.ph <= 8.5f) {
-  actuateValve(ROUTE_REUSE_TANK, HIGH);
-} else {
-  actuateValve(ROUTE_RECIRCULATE, HIGH);
-}
-publishTelemetry("punarjal/node01/quality", m);`,
-  },
-  {
-    slug: "sensicold",
-    code: "SYS // 04",
-    name: "SensiCold",
-    subtitle: "Smart Portable IoT-Based Cold Storage System",
-    category: "IoT • Embedded Systems • AgriTech",
-    scene: "cold-storage",
-    accent: "#FFD477",
-    status: "Embedded Control & Virtual Prototype",
-    summary:
-      "A modular portable cold-storage solution with a crop-specific, one-unit-per-crop design powered by ESP32 and 4+ environmental sensors for adaptive storage condition management.",
-    problem:
-      "Shared cold-storage facilities force different crops into a single temperature and humidity regime, causing premature spoilage for produce that requires isolated micro-climates.",
-    approach: [
-      "Architect a modular, one-unit-per-crop portable enclosure so each crop maintains an independent environmental envelope.",
-      "Use an ESP32 embedded control system interfacing 4+ environmental sensors for real-time monitoring and adaptive actuator control.",
-      "Pair the hardware controller with a cross-platform IoT monitoring app for crop configuration and multi-unit supervision, alongside a virtual engineering prototype for hardware validation.",
-    ],
-    architecture: [
-      "Modular One-Unit-Per-Crop Insulated Chamber",
-      "ESP32 Embedded Controller",
-      "4+ Environmental Sensors (I2C / ADC)",
-      "PWM Cooling & Airflow Actuator Drivers",
-      "Adaptive Crop-Specific Setpoint Controller",
-      "Cross-Platform Multi-Unit Supervision App & Virtual Prototype",
-    ],
-    features: [
-      "Crop-specific, one-unit-per-crop modular cold storage design",
-      "ESP32 embedded control interfacing 4+ environmental sensors",
-      "Real-time actuator control and adaptive condition management",
-      "Cross-platform IoT application with crop configuration and multi-unit supervision",
-      "Virtual engineering prototype for hardware validation",
-    ],
-    contributions: [
-      "Architected the modular portable cold-storage system with a crop-specific, one-unit-per-crop design.",
-      "Built the ESP32-powered embedded control system interfacing 4+ environmental sensors for real-time monitoring and actuator control.",
-      "Developed the cross-platform IoT monitoring application and virtual engineering prototype for hardware validation.",
-    ],
-    technologies: [
-      "ESP32",
-      "Embedded C/C++",
-      "4+ Environmental Sensors",
-      "I2C",
-      "ADC",
-      "PWM",
-      "Actuator Control",
-      "IoT Monitoring App",
-    ],
-    resultsNote:
-      "Validated through embedded sensor/actuator prototyping and a virtual engineering prototype.",
-    metrics: [
-      { label: "Sensor Array", value: "4+ Env Sensors", kind: "architecture" },
-      { label: "Storage Topology", value: "1 Unit / Crop", kind: "architecture" },
-    ],
-    codeExcerpt: `// SensiCold adaptive crop-envelope control loop
-CropConfig cfg = loadCropProfile(activeCropId);
-EnvState env = readEnvironmentalBus(); // 4+ sensors over I2C/ADC
-float tempErr = env.temperature - cfg.targetTemp;
-uint8_t coolingDuty = computeAdaptivePWM(tempErr, env.humidity, cfg);
-pwmWrite(PELTIER_CH, coolingDuty);
-syncSupervisorApp(unitId, env, coolingDuty);`,
+    codeLanguage: "cpp",
+    codeFilename: "punarjal_esp32.ino",
+    codeExcerpt: `// PunarJAL: Sensor-driven PACL dosing + electrocoagulation telemetry loop
+WaterReading w = readSensors(); // pH, TDS, Turbidity
+float paclDoseMl = computeFlowControlledPACL(w.turbidity, flowRateLpm);
+actuateDosingPump(paclDoseMl);
+setElectrocoagulation(w.tds > TDS_THRESHOLD);
+publishBlynkAndThingSpeak(w.ph, w.tds, w.turbidity);`,
   },
   {
     slug: "p10-rgb-display",
     code: "SYS // 05",
     name: "P10 RGB Display System",
-    subtitle: "Industrial LED Matrix Driver & Sub-200ms Live Data Engine",
-    category: "Embedded Systems • Firmware Optimization",
+    subtitle: "Industrial LED Matrix Firmware & Sub-200ms Live Web Feed Engine",
+    category: "Embedded Systems • IoT Firmware",
     scene: "p10-display",
     accent: "#FF5E5E",
-    status: "Industrial Internship Deployment",
+    status: "Industry Internship Deployment (iThink)",
     summary:
-      "Industrial P10 RGB LED display systems built on ESP8266 and ESP32 microcontrollers featuring custom pixel-level rendering optimization and sub-200 ms live web data feed integration.",
+      "Industrial P10 RGB LED display systems built on ESP8266 and ESP32 microcontrollers featuring custom pixel-level rendering for improved text visibility and sub-200 ms live web data feed updates.",
     problem:
-      "Industrial P10 RGB LED panels driven by microcontrollers often suffer from poor glyph contrast, scanline ghosting, and display stutter when fetching live web data feeds.",
+      "Microcontroller-driven industrial P10 RGB LED panels often suffer from poor text contrast and display flicker when simultaneously multiplexing rows and polling live web feeds.",
     approach: [
-      "Engineer custom pixel-level glyph rendering and contrast tuning tailored to physical P10 RGB LED matrix geometry.",
-      "Separate high-frequency HUB75 multiplex scanning from asynchronous web-feed ingestion on ESP8266 and ESP32.",
+      "Implement custom pixel-level glyph rendering and high-contrast framebuffer mapping tuned for physical P10 RGB matrix geometry.",
+      "Optimize non-blocking web data ingestion on ESP8266/ESP32 so live display updates complete in under 200 ms without scanline stutter.",
     ],
     architecture: [
-      "Real-Time Web Data Feed Client",
-      "ESP8266 / ESP32 Microcontroller Core",
+      "Live Web Data Feed Ingestion Client",
+      "ESP8266 / ESP32 Microcontroller Firmware",
       "Custom Pixel-Level Framebuffer & Font Renderer",
-      "Multiplexed HUB75 High-Speed Row/Column Driver",
-      "Industrial P10 RGB LED Matrix Array",
+      "High-Speed Multiplexed HUB75 Row Driver",
+      "Industrial P10 RGB LED Matrix Display",
     ],
     features: [
-      "ESP8266 and ESP32 firmware for industrial P10 RGB LED matrices",
-      "Custom pixel-level rendering optimization (+30–40% readability)",
-      "Real-time web data feed integration (< 200 ms refresh latency)",
+      "Industrial P10 RGB LED firmware built on ESP8266 and ESP32",
+      "Custom pixel-level rendering improving text visibility and display readability",
+      "Live web data feed integration with sub-200 ms refresh latency",
       "Flicker-free multiplexed scan timing",
     ],
     contributions: [
-      "Developed industrial P10 RGB LED display systems using ESP8266 and ESP32 microcontrollers at iThink Software Labs.",
-      "Improved display readability by 30–40% through custom pixel-level rendering optimization.",
-      "Integrated real-time web data feeds achieving sub-200 ms refresh latency.",
+      "Developed industrial P10 RGB LED display systems using ESP8266/ESP32 at iThink Software Labs.",
+      "Implemented custom pixel-level rendering to improve text visibility and display readability.",
+      "Integrated live web data feeds with optimized display updates achieving sub-200 ms refresh latency.",
     ],
     technologies: [
       "ESP32",
       "ESP8266",
       "Embedded C/C++",
       "P10 RGB LED Matrix",
-      "GPIO / SPI",
       "Pixel-Level Rendering",
-      "Real-Time Web Feeds",
+      "Live Web Feeds",
     ],
     resultsNote:
-      "Completed during the Embedded Systems Internship at iThink Software Labs (Jun 2025 – Sept 2025) with reported 30–40% readability improvement and sub-200 ms refresh latency.",
+      "Completed during the IoT Internship at iThink Software Labs (Jun 2025 – Aug 2025) achieving sub-200 ms live web refresh latency.",
     metrics: [
-      { label: "Readability Improvement", value: "30–40%", kind: "measured" },
-      { label: "Web Feed Refresh Latency", value: "< 200 ms", kind: "measured" },
+      { label: "Refresh Latency", value: "< 200 ms", kind: "measured" },
+      { label: "Target Hardware", value: "ESP8266 / ESP32", kind: "architecture" },
     ],
+    codeLanguage: "cpp",
+    codeFilename: "p10_rgb_hub75.ino",
     codeExcerpt: `// High-contrast pixel-buffer scan + sub-200ms web feed swap
 void IRAM_ATTR refreshMatrixRow(uint8_t row) {
   selectAddressRow(row);
@@ -414,102 +439,94 @@ void IRAM_ATTR refreshMatrixRow(uint8_t row) {
 
 export const skillCategories = [
   {
-    id: "programming",
+    id: "languages",
     code: "DOM // 01",
-    title: "Programming",
+    title: "Languages",
     accent: "#FECC1B",
     description:
-      "Core systems, firmware, data processing, and backend programming languages.",
-    items: ["C", "C++", "Python", "SQL", "Java"],
+      "Core languages for machine learning pipelines, embedded systems, and relational querying.",
+    items: ["Python", "C", "SQL"],
   },
   {
-    id: "ai-ml",
+    id: "ml-dl",
     code: "DOM // 02",
-    title: "AI & Machine Learning",
+    title: "ML / DL",
     accent: "#9B7CFF",
     description:
-      "Classical machine learning, deep learning architectures, data pipelines, and predictive modeling.",
+      "Classical ensembles, deep sequence modeling, attention mechanisms, and Transformer architectures.",
     items: [
-      "Machine Learning",
-      "Deep Learning",
-      "PyTorch",
       "Scikit-learn",
+      "PyTorch",
+      "TensorFlow",
       "XGBoost",
+      "Random Forest",
+      "Gradient Boosting",
+      "LSTM",
+      "Attention",
+      "Transformers",
+    ],
+  },
+  {
+    id: "cv-genai",
+    code: "DOM // 03",
+    title: "Computer Vision & GenAI",
+    accent: "#56D8FF",
+    description:
+      "Real-time visual intelligence, large language models, retrieval-augmented generation, and semantic matching.",
+    items: [
+      "YOLO",
+      "OpenCV",
+      "NLP",
+      "LLMs",
+      "RAG",
+      "Vector Similarity Search",
+    ],
+  },
+  {
+    id: "backend-data",
+    code: "DOM // 04",
+    title: "Backend & Data",
+    accent: "#34D399",
+    description:
+      "High-throughput ML APIs, interactive model dashboards, relational & vector databases, and numerical computing.",
+    items: [
+      "FastAPI",
+      "Streamlit",
+      "PostgreSQL",
+      "ChromaDB",
       "NumPy",
       "Pandas",
     ],
   },
   {
-    id: "computer-vision",
-    code: "DOM // 03",
-    title: "Computer Vision",
-    accent: "#56D8FF",
+    id: "mlops-cloud",
+    code: "DOM // 05",
+    title: "MLOps & Cloud",
+    accent: "#FFB35C",
     description:
-      "Real-time object detection, multi-object tracking, trajectory extraction, and intelligent video analytics.",
+      "Containerized GPU model serving, cloud artifact pipelines, Linux environments, and reproducible workflows.",
     items: [
-      "OpenCV",
-      "YOLO",
-      "Object Detection",
-      "Multi-object Tracking",
-      "Video Analytics",
+      "AWS SageMaker",
+      "Amazon ECR",
+      "S3",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Linux",
     ],
   },
   {
     id: "embedded-iot",
-    code: "DOM // 04",
-    title: "Embedded Systems & IoT",
+    code: "DOM // 06",
+    title: "Embedded / IoT",
     accent: "#4285FF",
     description:
-      "Microcontroller firmware, low-level hardware buses, sensor interfacing, and connected IoT telemetry.",
+      "Microcontroller firmware, environmental sensor interfacing, and real-time IoT telemetry platforms.",
     items: [
       "ESP32",
       "ESP8266",
-      "Raspberry Pi",
       "Embedded C/C++",
-      "GPIO",
-      "I2C",
-      "PWM",
-      "ADC",
-      "Sensor Interfacing",
-      "MQTT",
-    ],
-  },
-  {
-    id: "backend-infra",
-    code: "DOM // 05",
-    title: "Backend & Infrastructure",
-    accent: "#34D399",
-    description:
-      "APIs, vector/relational databases, low-latency streaming servers, and cloud ML deployment.",
-    items: [
-      "FastAPI",
-      "React",
-      "Streamlit",
-      "Docker",
-      "MongoDB",
-      "PostgreSQL",
-      "Redis",
-      "WebRTC",
-      "MediaMTX",
-      "AWS SageMaker",
-    ],
-  },
-  {
-    id: "tools",
-    code: "DOM // 06",
-    title: "Tools & Platforms",
-    accent: "#FFB35C",
-    description:
-      "Version control, Linux environments, embedded IDEs, and IoT cloud dashboards.",
-    items: [
-      "Git",
-      "GitHub",
-      "Linux",
-      "Ubuntu",
-      "Arduino IDE",
-      "PlatformIO",
-      "VS Code",
-      "Jupyter",
+      "Sensor Integration",
       "Blynk",
       "ThingSpeak",
     ],
@@ -518,20 +535,48 @@ export const skillCategories = [
 
 export const experience = [
   {
-    id: "ithink",
+    id: "saakh",
     code: "EXP // 01",
-    role: "Embedded Systems Intern",
+    role: "Computer Vision / AI Intern",
+    org: "Saakh (AI-First B2B Intelligence Platform)",
+    location: "Ahmedabad, India",
+    period: "Sep 2026 – Present",
+    badge: "Industry Internship",
+    accent: "#56D8FF",
+    scene: "computer-vision" as SceneId,
+    summary:
+      "Building low-latency multi-camera CCTV analytics, custom AWS SageMaker GPU inference containers, and bandwidth-efficient edge-to-cloud video pipelines.",
+    highlights: [
+      "Built a real-time multi-camera CCTV analytics pipeline serving live detection overlays at ~325 ms average SageMaker model latency.",
+      "Built custom AWS SageMaker inference handlers and containerized serving (Docker, ECR, S3) on ml.g4dn.xlarge GPUs supporting 5 CV models (object, fire/smoke, pose, InsightFace/OSNet Re-ID, YOLOE segmentation).",
+      "Integrated edge-to-cloud video ingestion for distributed LAN cameras (FFmpeg, MediaMTX), cutting cloud GPU inference calls by >90% via 0.75 s frame sampling, 640p/15 FPS edge transcoding, and single-payload multi-model batching.",
+    ],
+    technologies: [
+      "AWS SageMaker",
+      "Docker",
+      "Amazon ECR",
+      "S3",
+      "FFmpeg",
+      "MediaMTX",
+      "YOLO / YOLOE",
+      "InsightFace / OSNet",
+    ],
+  },
+  {
+    id: "ithink",
+    code: "EXP // 02",
+    role: "IoT Intern",
     org: "iThink Software Labs",
-    period: "June 2025 – September 2025",
+    location: "Kolhapur, India",
+    period: "Jun 2025 – Aug 2025",
     badge: "Industry Internship",
     accent: "#FECC1B",
     scene: "p10-display" as SceneId,
     summary:
-      "Engineered industrial RGB LED matrix display hardware and low-latency web-feed firmware on ESP8266 and ESP32 microcontrollers.",
+      "Engineered industrial P10 RGB LED display systems and sub-200 ms live web data feed firmware on ESP8266 and ESP32 microcontrollers.",
     highlights: [
-      "Developed industrial P10 RGB LED display systems using ESP8266 and ESP32 microcontrollers.",
-      "Improved display readability by 30–40% through custom pixel-level rendering optimization.",
-      "Integrated real-time web data feeds with sub-200 ms refresh latency.",
+      "Developed industrial P10 RGB LED display systems using ESP8266/ESP32, implementing custom pixel-level rendering to improve text visibility and display readability.",
+      "Integrated live web data feeds with optimized display updates, achieving sub-200 ms refresh latency.",
     ],
     technologies: [
       "ESP32",
@@ -539,32 +584,7 @@ export const experience = [
       "Embedded C/C++",
       "P10 RGB LED",
       "Pixel-Level Rendering",
-      "Real-Time Web Feeds",
-    ],
-  },
-  {
-    id: "eyantra",
-    code: "EXP // 02",
-    role: "Member",
-    org: "e-Yantra Robotics Club, ADCET",
-    period: "2024 – Present",
-    badge: "Supporting Engineering Experience",
-    accent: "#56D8FF",
-    scene: "circuit-board" as SceneId,
-    summary:
-      "Hands-on embedded control, sensor fusion, and autonomous mobile robotics engineering.",
-    highlights: [
-      "Designed, built, and programmed autonomous mobile robots using embedded systems and sensor-based control.",
-      "Developed line-following, obstacle avoidance, and autonomous navigation robots using microcontrollers and real-time sensor feedback.",
-      "Implemented control algorithms for precise robot navigation, path tracking, and motor control.",
-    ],
-    technologies: [
-      "Microcontrollers",
-      "Sensor-Based Control",
-      "Line Following",
-      "Obstacle Avoidance",
-      "Motor Control",
-      "Path Tracking",
+      "Live Web Feeds",
     ],
   },
 ] as const;
@@ -573,56 +593,47 @@ export const achievements = [
   {
     id: "M-01",
     year: "2025",
-    title: "Samsung Solve for Tomorrow 2025 — Top 100",
-    rank: "TOP 100 NATIONWIDE",
-    accent: "#FECC1B",
-    detail:
-      "Selected among the Top 100 teams nationally in Samsung Solve for Tomorrow 2025 for sustainable technology innovation.",
-  },
-  {
-    id: "M-02",
-    year: "2025",
     title: "Smart India Hackathon 2025 — Grand Finalist",
     rank: "GRAND FINALIST",
     accent: "#56D8FF",
     detail:
-      "Reached the Grand Finale of Smart India Hackathon (SIH) 2025 solving real-world hardware and software problem statements.",
+      "Reached the Grand Finale of Smart India Hackathon (SIH) 2025 building real-world hardware and software engineering solutions.",
   },
   {
-    id: "M-03",
+    id: "M-02",
     year: "2026",
     title: "Anveshan 2026 — National Finalist",
     rank: "NATIONAL FINALIST",
     accent: "#9B7CFF",
     detail:
-      "National Finalist at Anveshan 2026 student research and innovation convention.",
+      "Selected as National Finalist at the Anveshan 2026 student research and innovation convention.",
+  },
+  {
+    id: "M-03",
+    year: "2026",
+    title: "TechUtsav 2026 — 1st Place",
+    rank: "1ST PLACE",
+    accent: "#FECC1B",
+    detail:
+      "Secured 1st Place at TechUtsav 2026 engineering innovation competition.",
   },
   {
     id: "M-04",
     year: "2025",
     title: "ADCET Hackathon 2025 — Winner",
-    rank: "1ST PLACE WINNER",
+    rank: "WINNER",
     accent: "#34D399",
     detail:
-      "Won 1st Place at ADCET Hackathon 2025 after a 30-hour hardware and IoT engineering sprint.",
+      "Won 1st Place at ADCET Hackathon 2025 building an end-to-end IoT and software engineering prototype.",
   },
   {
     id: "M-05",
     year: "2025",
-    title: "PuneAgri Hackathon 2025 — Finalist",
-    rank: "FINALIST",
+    title: "Samsung Solve for Tomorrow 2025 — Top 40",
+    rank: "TOP 40 NATIONWIDE",
     accent: "#FFB35C",
     detail:
-      "Finalist at PuneAgri Hackathon 2025 for smart agricultural and environmental technology prototyping.",
-  },
-  {
-    id: "M-06",
-    year: "2025",
-    title: "Idea 2.0 — Top 100",
-    rank: "TOP 100",
-    accent: "#4285FF",
-    detail:
-      "Shortlisted in the Top 100 entries at the Idea 2.0 innovation competition.",
+      "Ranked among the Top 40 teams nationwide in Samsung Solve for Tomorrow 2025 for sustainable technology innovation.",
   },
 ] as const;
 
@@ -630,13 +641,13 @@ export const signalRunCheckpoints = [
   {
     id: "ai",
     code: "NODE_01",
-    title: "AI Intelligence",
+    title: "AI & ML Systems",
     color: "#9B7CFF",
     x: 0.24,
     y: 0.35,
     summary:
-      "AURA-CX omnichannel AI orchestration, Pinecone vector identity resolution, sentiment clustering, and hybrid RAG with Gemini & FastAPI.",
-    route: "/projects/aura-cx",
+      "Battery RUL Prediction (11.88-cycle MAE across XGBoost, LSTM+Attention & Transformers) and AURA-CX Golden Profile matching (>0.92 cosine similarity).",
+    route: "/projects/battery-rul",
   },
   {
     id: "cv",
@@ -646,18 +657,18 @@ export const signalRunCheckpoints = [
     x: 0.54,
     y: 0.62,
     summary:
-      "YOLO person/vehicle detection, Norfair multi-object tracking, trajectory displacement analysis, and low-latency MediaMTX + WebRTC streaming.",
+      "Multi-camera CCTV analytics on AWS SageMaker ml.g4dn.xlarge GPUs (~325 ms latency, 5 CV models, >90% cloud inference reduction via FFmpeg & MediaMTX).",
     route: "/projects/computer-vision",
   },
   {
     id: "hw",
     code: "NODE_03",
-    title: "Connected Hardware",
+    title: "Embedded & IoT",
     color: "#FECC1B",
     x: 0.8,
     y: 0.38,
     summary:
-      "ESP32/ESP8266 firmware, PunarJAL 24×7 greywater IoT control, SensiCold modular cold storage, and sub-200 ms P10 RGB LED matrix displays.",
+      "PunarJAL automated greywater treatment (ESP32, pH/TDS/Turbidity, PACL dosing, Blynk & ThingSpeak) and sub-200 ms industrial P10 RGB LED displays.",
     route: "/projects/punarjal",
   },
 ] as const;

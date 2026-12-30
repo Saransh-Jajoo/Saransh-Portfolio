@@ -24,37 +24,36 @@ export const meta = {
 export function create() {
   const g = new Grid(meta.cols, meta.rows);
   const channels = [
-    { name: "VOICE_SIP", y: 5 },
-    { name: "EMAIL_IMAP", y: 11 },
-    { name: "LIVE_CHAT", y: 17 },
-    { name: "WHATSAPP", y: 23 },
+    { name: "EMAIL_INBOX", y: 6 },
+    { name: "SOCIAL_FEED", y: 13 },
+    { name: "MANUAL_FORM", y: 20 },
   ];
 
   return (t: number) => {
     g.clear();
     g.box(0, 0, meta.cols, meta.rows, KEYS[1]);
-    g.text(3, 1, "AURA-CX // OMNICHANNEL IDENTITY & HYBRID RETRIEVAL ENGINE", KEYS[3]);
+    g.text(3, 1, "AURA-CX // MULTI-CHANNEL COMPLAINT INTELLIGENCE & GOLDEN PROFILE", KEYS[3]);
 
     channels.forEach((c, i) => {
       g.box(4, c.y, 16, 4, KEYS[2]);
       g.text(6, c.y + 1, c.name, KEYS[4]);
       g.line(20, c.y + 2, 34, 14, "─", KEYS[1]);
-      const u = ((t * 0.9 + i * 0.25) % 1);
+      const u = ((t * 0.9 + i * 0.3) % 1);
       const px = Math.round(20 + (34 - 20) * u);
       const py = Math.round(c.y + 2 + (14 - (c.y + 2)) * u);
       g.set(px, py, "●", KEYS[3]);
     });
 
     g.box(34, 6, 28, 17, KEYS[5]);
-    g.text(38, 8, "IDENTITY RESOLUTION", KEYS[4]);
-    g.text(38, 11, "PINECONE VECTOR SIM", KEYS[3]);
-    g.text(38, 14, "360 PROFILE + REDIS", KEYS[6]);
-    g.text(38, 17, "GEMINI ORCHESTRATOR", KEYS[3]);
+    g.text(37, 8, "GOLDEN PROFILE (>0.92)", KEYS[4]);
+    g.text(37, 11, "CHROMADB VECTOR DB", KEYS[3]);
+    g.text(37, 14, "POSTGRESQL STORE", KEYS[6]);
+    g.text(37, 17, "LLM TRIAGE PIPELINE", KEYS[3]);
 
     g.box(70, 8, 22, 6, KEYS[2]);
-    g.text(72, 10, "AGENT COMMAND UI", KEYS[4]);
+    g.text(72, 10, "SENTIMENT / CLASS", KEYS[4]);
     g.box(70, 16, 22, 6, KEYS[2]);
-    g.text(72, 18, "SENTIMENT / CLUST", KEYS[6]);
+    g.text(72, 18, "CLUSTER / ESCALATE", KEYS[6]);
 
     g.line(62, 11, 70, 11, Math.sin(t * 4) > 0 ? "═" : "─", KEYS[3]);
     g.line(62, 18, 70, 18, Math.cos(t * 4) > 0 ? "═" : "─", KEYS[5]);
@@ -62,7 +61,7 @@ export function create() {
     g.text(
       3,
       meta.rows - 2,
-      "TARGETS: ~180S RESPONSE | 70% TIER-1 AUTO | 15% CHURN RED. (PROJECT TARGETS)",
+      "COSINE SIM > 0.92  |  5 AUTOMATED LLM STAGES  |  FASTAPI + VECTOR DB",
       KEYS[4],
     );
     return g.frame();
@@ -70,13 +69,12 @@ export function create() {
 }
 
 export const explain =
-  "Four communication channels converge into a central identity-resolution and hybrid-retrieval hub (Pinecone + PostgreSQL + Redis + Gemini), dispatching orchestrated responses and sentiment analytics.";
+  "Three feedback channels (Email, Social Media, Manual Submissions) converge into an embedding-based Golden Profile identity-resolution hub (>0.92 cosine similarity) backed by ChromaDB and PostgreSQL, driving automated LLM sentiment, classification, clustering, priority scoring, and escalation.";
 
 export const source = `const channels = [
-  { name: "VOICE_SIP", y: 5 },
-  { name: "EMAIL_IMAP", y: 11 },
-  { name: "LIVE_CHAT", y: 17 },
-  { name: "WHATSAPP", y: 23 },
+  { name: "EMAIL_INBOX", y: 6 },
+  { name: "SOCIAL_FEED", y: 13 },
+  { name: "MANUAL_FORM", y: 20 },
 ];
 
 return (t) => {
@@ -85,19 +83,19 @@ return (t) => {
     g.box(4, c.y, 16, 4, KEYS[2]);
     g.text(6, c.y + 1, c.name, KEYS[4]);
     g.line(20, c.y + 2, 34, 14, "─", KEYS[1]);
-    const u = (t * 0.9 + i * 0.25) % 1;
+    const u = (t * 0.9 + i * 0.3) % 1;
     g.set(20 + (34 - 20) * u, c.y + 2 + (14 - c.y - 2) * u, "●", KEYS[3]);
   });
   g.box(34, 6, 28, 17, KEYS[5]);
-  g.text(38, 8, "IDENTITY RESOLUTION", KEYS[4]);
+  g.text(37, 8, "GOLDEN PROFILE (>0.92)", KEYS[4]);
   return g.frame();
 };`;
 
-const module: SceneModule = {
+const sceneModule: SceneModule = {
   meta,
   default: create,
   explain,
   source,
 };
 
-export default module;
+export default sceneModule;
